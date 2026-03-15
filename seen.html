@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seen - MovieMood</title>
+  <link rel="stylesheet" href="style.css?v=20260307c">
+</head>
+<body class="home-body">
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="noise-overlay"></div>
+
+  <nav class="home-nav">
+    <a href="index.html" class="nav-logo">MOVIEMOOD</a>
+    <div>
+      <a href="feed.html" class="nav-favorites">&#x1F3AC; Feed</a>
+      <a href="favorites.html" class="nav-favorites">&#x2764;&#xFE0F; Favorites</a>
+      <a href="seen.html" class="nav-favorites">&#x1F37F; Seen</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="icon-sun">&#x2600;&#xFE0F;</span>
+        <span class="icon-moon">&#x1F319;</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1 class="page-title">Seen</h1>
+    <p class="fav-count" id="seenCount"></p>
+  </header>
+
+  <main class="home-main">
+    <div class="fav-empty" id="emptyState" style="display: none;">
+      <div class="fav-empty-icon">&#x1F37F;</div>
+      <h2>No watched titles yet</h2>
+      <p>Mark movies and series as watched to keep your history here</p>
+      <a href="index.html" class="btn-discover">Discover Movies</a>
+    </div>
+
+    <div class="fav-grid" id="seenGrid"></div>
+
+    <div class="fav-actions" id="seenActions" style="display: none;">
+      <button class="btn-clear-all" id="clearSeenBtn">&#x1F5D1;&#xFE0F; Clear seen history</button>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <p>Powered by TMDB API</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      root.setAttribute('data-theme', 'dark');
+    }
+
+    themeToggle?.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', newTheme);
+      try { localStorage.setItem('theme', newTheme); } catch (e) {}
+    });
+  </script>
+
+  <script src="seen.js?v=20260307c"></script>
+</body>
+</html>
+
