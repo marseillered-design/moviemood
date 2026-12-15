@@ -3,6 +3,31 @@
 // two main links, favorites with a counter, and a menu for everything used less often
 // (watched list, language, theme).
 (function () {
+  // Pages that exist in every language list their versions in <head>: go to the chosen one.
+  // Others (favorites, trailers) just reload in the new language.
+  function switchLanguage(code) {
+    try { localStorage.setItem('lang', code); } catch (e) {}
+    const version = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
+    const prefixed = /^\/(uk|ru|fr|es|de)(\/|$)/.test(window.location.pathname);
+    if (version) window.location.href = version.href + window.location.search;
+    else if (prefixed) window.location.href = window.mmLangPath(window.location.pathname, code) + window.location.search;
+    else {
+      // ?lang= would otherwise win over the new choice (i18n.js)
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) url.searchParams.set('lang', code);
+      window.location.href = url.href;
+    }
+  }
+
+  // The language links in the footer switch this page, like the menu (without a script they lead home)
+  document.querySelectorAll('.ft-langs a[data-lang]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || link.dataset.lang === window.MM_LANG) return;
+      e.preventDefault();
+      switchLanguage(link.dataset.lang);
+    });
+  });
+
   const container = document.querySelector('.home-nav > div, .movie-nav .nav-links');
   if (!container) return;
 
@@ -90,22 +115,7 @@
     option.selected = code === window.MM_LANG;
     languageSelect.append(option);
   }
-  // Pages that exist in every language list their versions in <head>: go to the chosen one.
-  // Others (favorites, trailers) just reload in the new language.
-  languageSelect.addEventListener('change', () => {
-    const code = languageSelect.value;
-    try { localStorage.setItem('lang', code); } catch (e) {}
-    const version = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
-    const prefixed = /^\/(uk|ru|fr|es|de)(\/|$)/.test(window.location.pathname);
-    if (version) window.location.href = version.href + window.location.search;
-    else if (prefixed) window.location.href = window.mmLangPath(window.location.pathname, code) + window.location.search;
-    else {
-      // ?lang= would otherwise win over the new choice (i18n.js)
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('lang')) url.searchParams.set('lang', code);
-      window.location.href = url.href;
-    }
-  });
+  languageSelect.addEventListener('change', () => switchLanguage(languageSelect.value));
   languageRow.append(languageSelect);
   panel.append(languageRow);
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.themoviedb.org">
   <link rel="preconnect" href="https://image.tmdb.org">
-  <link rel="stylesheet" href="style.css?v=2026111802">
+  <link rel="stylesheet" href="style.css?v=2026121301">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
@@ -64,10 +64,30 @@
     </section>
   </main>
 
-  <footer class="home-footer">
-    <p>Powered by TMDB API</p>
-    <p class="footer-premiero"><span data-i18n="footer.premiero">What’s coming out this week? Movie, series &amp; game premieres —</span> <a href="https://thepremiero.com/en/us" data-premiero>Premiero</a></p>
-    <p class="footer-legal"><a href="/about" data-i18n="footer.about">About</a> &#x00B7; <a href="/contact" data-i18n="footer.contact">Contact</a> &#x00B7; <a href="/privacy" data-i18n="footer.privacy">Privacy</a></p>
+  <footer class="home-footer site-footer">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="/" class="ft-logo">MOVIEMOOD</a>
+        <p class="ft-tag" data-i18n="footer.tagline">Movies and series for your mood: describe it in your own words and we’ll find what to watch and where.</p>
+        <nav class="ft-langs" aria-label="Language"><a href="/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/uk" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="/ru" hreflang="ru" lang="ru" data-lang="ru">RU</a><a href="/fr" hreflang="fr" lang="fr" data-lang="fr">FR</a><a href="/es" hreflang="es" lang="es" data-lang="es">ES</a><a href="/de" hreflang="de" lang="de" data-lang="de">DE</a></nav>
+      </div>
+      <nav class="ft-col" aria-label="Moods">
+        <p class="ft-h" data-i18n="nav.moods">Moods</p>
+        <ul><li><a href="/moods/cozy-movies" data-i18n="quick.cozy">Cozy</a></li><li><a href="/moods/feel-good-movies" data-i18n="quick.feel_good">Feel-good</a></li><li><a href="/moods/mind-bending-movies" data-i18n="quick.mind">Mind-bending</a></li><li><a href="/moods/family-movie-night" data-i18n="quick.family">Family</a></li><li><a href="/moods" class="ft-more" data-i18n="quick.all">All moods</a></li></ul>
+      </nav>
+      <nav class="ft-col" aria-label="MovieMood">
+        <p class="ft-h">MovieMood</p>
+        <ul><li><a href="/feed.html" data-i18n="nav.feed">Trailers</a></li><li><a href="/favorites.html" data-i18n="nav.favorites">Favorites</a></li><li><a href="/about" data-i18n="footer.about">About</a></li><li><a href="/contact" data-i18n="footer.contact">Contact</a></li><li><a href="/privacy" data-i18n="footer.privacy">Privacy</a></li></ul>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h" data-i18n="footer.sister">Our other site</p>
+        <a class="ft-promo" href="https://thepremiero.com/en/us" data-premiero><b>Premiero</b><span data-i18n="footer.premiero_text">What’s coming out this week: a release calendar for movies, series and games.</span><em data-i18n="footer.premiero_cta">Open the calendar →</em></a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>&copy; <span class="ft-year">2026</span> MovieMood</span>
+      <span class="ft-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener" class="ft-tmdb-logo">TMDB</a> <span class="footer-tmdb">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></span>
+    </div>
   </footer>
 
   <script>
@@ -91,12 +111,12 @@
     });
   </script>
 
-  <script src="i18n.js?v=2026111802"></script>
+  <script src="i18n.js?v=2026121301"></script>
 
-  <script src="/urls.js?v=2026111802"></script>
-  <script src="nav.js?v=2026111802"></script>
+  <script src="/urls.js?v=2026121301"></script>
+  <script src="nav.js?v=2026121301"></script>
 
-  <script src="person.js?v=2026111802"></script>
+  <script src="person.js?v=2026121301"></script>
 </body>
 </html>
 

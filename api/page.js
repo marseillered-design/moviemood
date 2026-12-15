@@ -16,7 +16,7 @@ const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
 // posters in the card grids: sharp at card size, half the weight of w500
 const TMDB_CARD_URL = 'https://image.tmdb.org/t/p/w342';
-const ASSET_VERSION = '2026111802';
+const ASSET_VERSION = '2026121301';
 const DAY = 86400;
 
 // Shared quality bar: known, well-rated titles only
@@ -185,11 +185,44 @@ const OG_LOCALES = { en: 'en_US', uk: 'uk_UA', ru: 'ru_RU', fr: 'fr_FR', es: 'es
 // language version are in (the browser then shows the visitor's own country)
 // Premiero in the same language and, where it has one, the same country as "where to watch"
 const PREMIERO_URLS = { en: 'https://thepremiero.com/en/us', uk: 'https://thepremiero.com/uk/ua', ru: 'https://thepremiero.com/ru/kz', fr: 'https://thepremiero.com/fr/fr', es: 'https://thepremiero.com/es/es', de: 'https://thepremiero.com/de/de' };
-const premieroLine = lang => `<p class="footer-premiero"><span data-i18n="footer.premiero">${escapeHtml(tr(lang, 'premiero'))}</span> <a href="${PREMIERO_URLS[lang]}" data-premiero>Premiero</a></p>`;
 const WATCH_COUNTRIES = { en: 'US', uk: 'UA', ru: 'KZ', fr: 'FR', es: 'ES', de: 'DE' };
-// About, Contact and Privacy: one line in every footer
 const LEGAL_PAGES = ['about', 'contact', 'privacy'];
-const legalLine = lang => `<p class="footer-legal">${LEGAL_PAGES.map(name => `<a href="${langPath(lang, `/${name}`)}" data-i18n="footer.${name}">${escapeHtml(LEGAL[lang].links[name])}</a>`).join(' &#x00B7; ')}</p>`;
+
+// The footer of every page: the site and its languages, popular collections, the site's own
+// pages, Premiero, then the TMDB notice. index.html, favorites.html, seen.html and person.html
+// carry the same footer in English (i18n.js translates it there); wherever the server renders
+// a page, it puts in this one, already in the page's language.
+const FOOTER_MOODS = [['cozy-movies', 'cozy'], ['feel-good-movies', 'feel_good'], ['mind-bending-movies', 'mind'], ['family-movie-night', 'family']];
+const FOOTER_RE = /<footer class="home-footer[^"]*">[\s\S]*?<\/footer>/;
+function footerHtml(lang) {
+  const t = key => escapeHtml(tr(lang, key));
+  const item = (href, text, key, cls = '') => `<li><a href="${href}"${cls ? ` class="${cls}"` : ''} data-i18n="${key}">${escapeHtml(text)}</a></li>`;
+  return `<footer class="home-footer site-footer">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="${langPath(lang, '/')}" class="ft-logo">MOVIEMOOD</a>
+        <p class="ft-tag" data-i18n="footer.tagline">${t('ft_tagline')}</p>
+        <nav class="ft-langs" aria-label="Language">${LANGS.map(code => `<a href="${langPath(code, '/')}" hreflang="${code}" lang="${code}" data-lang="${code}"${code === lang ? ' class="on" aria-current="true"' : ''}>${code.toUpperCase()}</a>`).join('')}</nav>
+      </div>
+      <nav class="ft-col" aria-label="${t('moods')}">
+        <p class="ft-h" data-i18n="nav.moods">${t('moods')}</p>
+        <ul>${FOOTER_MOODS.map(([slug, key]) => item(langPath(lang, `/moods/${slug}`), TEXT.quick[key][lang], `quick.${key}`)).join('')}${item(langPath(lang, '/moods'), TEXT.quick.all[lang], 'quick.all', 'ft-more')}</ul>
+      </nav>
+      <nav class="ft-col" aria-label="MovieMood">
+        <p class="ft-h">MovieMood</p>
+        <ul>${item('/feed.html', TEXT.trailers[lang], 'nav.feed')}${item('/favorites.html', TEXT.favorites[lang], 'nav.favorites')}${LEGAL_PAGES.map(name => item(langPath(lang, `/${name}`), LEGAL[lang].links[name], `footer.${name}`)).join('')}</ul>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h" data-i18n="footer.sister">${t('ft_sister')}</p>
+        <a class="ft-promo" href="${PREMIERO_URLS[lang]}" data-premiero><b>Premiero</b><span data-i18n="footer.premiero_text">${t('ft_premiero')}</span><em data-i18n="footer.premiero_cta">${t('ft_premiero_cta')}</em></a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>&copy; <span class="ft-year">${new Date().getUTCFullYear()}</span> MovieMood</span>
+      <span class="ft-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener" class="ft-tmdb-logo">TMDB</a> <span class="footer-tmdb">${t('footer')}</span></span>
+    </div>
+  </footer>`;
+}
 
 // [title, intro] of each collection in the other languages
 const MOOD_TEXT = {
@@ -395,8 +428,12 @@ const TEXT = {
     es: 'Este producto utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.',
     de: 'Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.'
   },
-  // the release calendar, our sister site: one line in every footer
-  premiero: { en: 'What’s coming out this week? Movie, series & game premieres —', uk: 'Що виходить цього тижня? Календар прем’єр кіно, серіалів та ігор —', ru: 'Что выходит на этой неделе? Календарь премьер кино, сериалов и игр —', fr: 'Qu’est-ce qui sort cette semaine ? Calendrier des sorties films, séries et jeux —', es: '¿Qué se estrena esta semana? Calendario de estrenos de cine, series y videojuegos —', de: 'Was startet diese Woche? Kalender für Film-, Serien- und Spielestarts —' },
+  // the footer (footerHtml); the same texts are footer.* in i18n.js
+  ft_tagline: { en: 'Movies and series for your mood: describe it in your own words and we’ll find what to watch and where.', uk: 'Фільми й серіали під ваш настрій: опишіть його словами, а ми підберемо, що подивитися і де.', ru: 'Фильмы и сериалы под ваше настроение: опишите его словами, а мы подберём, что посмотреть и где.', fr: 'Des films et des séries selon votre humeur : décrivez-la avec vos mots, on trouve quoi regarder et où.', es: 'Películas y series según tu ánimo: descríbelo con tus palabras y te decimos qué ver y dónde.', de: 'Filme und Serien für deine Stimmung: beschreib sie mit eigenen Worten, wir finden, was du wo schauen kannst.' },
+  ft_sister: { en: 'Our other site', uk: 'Наш другий сайт', ru: 'Наш второй сайт', fr: 'Notre autre site', es: 'Nuestro otro sitio', de: 'Unsere andere Seite' },
+  // the release calendar, our sister site
+  ft_premiero: { en: 'What’s coming out this week: a release calendar for movies, series and games.', uk: 'Що виходить цього тижня: календар прем’єр кіно, серіалів та ігор.', ru: 'Что выходит на этой неделе: календарь премьер кино, сериалов и игр.', fr: 'Ce qui sort cette semaine : le calendrier des sorties films, séries et jeux.', es: 'Qué se estrena esta semana: calendario de estrenos de cine, series y videojuegos.', de: 'Was diese Woche startet: Kalender für Film-, Serien- und Spielestarts.' },
+  ft_premiero_cta: { en: 'Open the calendar →', uk: 'Відкрити календар →', ru: 'Открыть календарь →', fr: 'Voir le calendrier →', es: 'Abrir el calendario →', de: 'Kalender öffnen →' },
   poster: { en: 'poster', uk: 'постер', ru: 'постер', fr: 'affiche', es: 'póster', de: 'Poster' },
 
   mood_page_title: {
@@ -879,11 +916,7 @@ function layout({ lang = 'en', origin, path, title, description, image, head = '
     ${main}
   </main>
 
-  <footer class="home-footer">
-    <p>${escapeHtml(tr(lang, 'footer'))}</p>
-    ${premieroLine(lang)}
-    ${legalLine(lang)}
-  </footer>
+  ${footerHtml(lang)}
 
   <script>
     document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -1190,8 +1223,7 @@ async function renderHomePage(origin, lang) {
     .replace(/<p class="home-subtitle">[^<]*<\/p>/, () => `<p class="home-subtitle">${escapeHtml(tr(lang, 'home_subtitle'))}</p>`)
     .replace(/<(h2|h3|p)([^>]*) data-i18n="about\.(\w+)">[^<]*<\/\1>/g, (all, tag, attrs, key) => `<${tag}${attrs} data-i18n="about.${key}">${escapeHtml(TEXT.about[key]?.[lang] ?? '')}</${tag}>`)
     .replace(/<span data-i18n="quick\.(\w+)">[^<]*<\/span>/g, (all, key) => `<span data-i18n="quick.${key}">${escapeHtml(TEXT.quick[key]?.[lang] ?? '')}</span>`)
-    .replace(/<p class="footer-premiero">[\s\S]*?<\/p>/, () => premieroLine(lang))
-    .replace(/<p class="footer-legal">[\s\S]*?<\/p>/, () => legalLine(lang))
+    .replace(FOOTER_RE, () => footerHtml(lang))
     .replace(/href="\/moods(\/[^"]*)?"/g, (all, rest = '') => `href="${langPath(lang, `/moods${rest}`)}"`);
   // the structured data names this page, in its language, at its own address
   html = html.replace(
@@ -1473,11 +1505,7 @@ async function renderTitlePage(type, id, origin, requestedPath, lang = 'en') {
     .replace('id="similarGrid"></div>', () => `id="similarGrid">${similarHtml}</div>`)
     .replace('<div class="hero-providers" id="watchProviders"></div>', () => `<div class="hero-providers" id="watchProviders">${providersHtml}</div>`)
     .replace('id="moviePoster" src="" alt="Movie Poster"', () => `id="moviePoster" src="${escapeHtml(poster)}" alt="${escapeHtml(name)} ${tr(lang, 'poster')}"`)
-    .replace('<div class="trailer-modal"', () => `${moodsSection}<footer class="home-footer">
-    <p>${escapeHtml(tr(lang, 'footer'))}</p>
-    ${premieroLine(lang)}
-    ${legalLine(lang)}
-  </footer>
+    .replace('<div class="trailer-modal"', () => `${moodsSection}${footerHtml(lang)}
 
   <div class="trailer-modal"`)
     .replace('<script src="movie.js', () => `<script>window.__MM_PAGE = ${JSON.stringify({ id: String(id), type }).replace(/</g, '\\u003c')};</script>\n  <script src="movie.js`);
@@ -1567,11 +1595,10 @@ async function renderPersonPage(id, origin, requestedPath, lang = 'en') {
   // Function replacements: names and biographies may contain "$", which String.replace would interpret
   return template
     .replace(/<html lang="[^"]*"/, () => `<html lang="${lang}"`)
-    .replace(/<p class="footer-premiero">[\s\S]*?<\/p>/, () => premieroLine(lang))
+    .replace(FOOTER_RE, () => footerHtml(lang))
     .replace('<head>', () => '<head>\n  <base href="/">')
     // person.html already carries noindex, follow, which stays (see above)
     .replace(/<title>[^<]*<\/title>/, () => head)
-    .replace(/<p class="footer-legal">[\s\S]*?<\/p>/, () => legalLine(lang))
     .replace('id="personName"></h1>', () => `id="personName">${escapeHtml(name)}</h1>`)
     .replace('id="personBio"></p>', () => `id="personBio">${escapeHtml(person.biography || '')}</p>`)
     .replace('id="personMoviesTitle"></h2>', () => `id="personMoviesTitle">${escapeHtml(tr(lang, 'filmography', { name }))}</h2>`)

@@ -34,7 +34,6 @@
     'home.include_anime': { en: 'Anime only', uk: 'Тільки аніме', ru: 'Только аниме', fr: 'Uniquement des animes', es: 'Solo anime', de: 'Nur Anime' },
     'home.examples': { en: 'Try: "horrors of 90s", "80s action", "dark sci-fi like Interstellar"', uk: 'Спробуйте: «жахи 90-х», «затишний вечір», «комедія про зомбі»', ru: 'Попробуйте: «ужасы 90-х», «уютный вечер», «комедия про зомби»', fr: 'Essayez : « horreur des années 90 », « soirée cocooning », « comédie de zombies »', es: 'Prueba: «terror de los 90», «noche tranquila», «comedia de zombis»', de: 'Probier: „Horror der 90er“, „ruhiger Abend“, „Zombie-Komödie“' },
     'home.load_more': { en: 'Load More', uk: 'Показати ще', ru: 'Показать ещё', fr: 'Voir plus', es: 'Ver más', de: 'Mehr laden' },
-    'home.browse_moods': { en: 'Browse movies by mood', uk: 'Добірки під настрій', ru: 'Подборки под настроение', fr: 'Films par humeur', es: 'Películas por ánimo', de: 'Filme nach Stimmung' },
     'home.empty_search': { en: 'No movies found. Try a different mood!', uk: 'Нічого не знайшлося. Спробуйте інший настрій!', ru: 'Ничего не нашлось. Попробуйте другое настроение!', fr: 'Aucun film trouvé. Essayez une autre humeur !', es: 'No encontramos nada. ¡Prueba con otro ánimo!', de: 'Nichts gefunden. Probier eine andere Stimmung!' },
     'home.empty_title': { en: 'No titles found. Try another search.', uk: 'Нічого не знайдено. Спробуйте інший запит.', ru: 'Ничего не найдено. Попробуйте другой запрос.', fr: 'Aucun titre trouvé. Essayez une autre recherche.', es: 'No se encontró ningún título. Prueba otra búsqueda.', de: 'Kein Titel gefunden. Versuch eine andere Suche.' },
     'home.empty_trending': { en: 'Trending is unavailable right now.', uk: 'Популярне зараз недоступне.', ru: 'Популярное сейчас недоступно.', fr: 'Les tendances sont indisponibles pour le moment.', es: 'Las tendencias no están disponibles ahora.', de: 'Die Trends sind gerade nicht verfügbar.' },
@@ -92,8 +91,11 @@
     'about.q4': { en: 'Which languages?', uk: 'Якими мовами?', ru: 'На каких языках?', fr: 'Quelles langues ?', es: '¿En qué idiomas?', de: 'Welche Sprachen?' },
     'about.a4': { en: 'English, Ukrainian, Russian, French, Spanish and German. The search understands queries in all six.', uk: 'Англійською, українською, російською, французькою, іспанською та німецькою. Пошук розуміє запити всіма шістьма.', ru: 'На английском, украинском, русском, французском, испанском и немецком. Поиск понимает запросы на всех шести.', fr: 'Anglais, ukrainien, russe, français, espagnol et allemand. La recherche comprend les demandes dans ces six langues.', es: 'Inglés, ucraniano, ruso, francés, español y alemán. El buscador entiende búsquedas en los seis.', de: 'Englisch, Ukrainisch, Russisch, Französisch, Spanisch und Deutsch. Die Suche versteht Anfragen in allen sechs.' },
     'quick.all': { en: 'All moods', uk: 'Усі настрої', ru: 'Все настроения', fr: 'Toutes les humeurs', es: 'Todos los ánimos', de: 'Alle Stimmungen' },
-    'footer.premiero': { en: 'What’s coming out this week? Movie, series & game premieres —', uk: 'Що виходить цього тижня? Календар прем’єр кіно, серіалів та ігор —', ru: 'Что выходит на этой неделе? Календарь премьер кино, сериалов и игр —', fr: 'Qu’est-ce qui sort cette semaine ? Calendrier des sorties films, séries et jeux —', es: '¿Qué se estrena esta semana? Calendario de estrenos de cine, series y videojuegos —', de: 'Was startet diese Woche? Kalender für Film-, Serien- und Spielestarts —' },
     'footer.tmdb': { en: 'This product uses the TMDB API but is not endorsed or certified by TMDB.', uk: 'Сайт використовує TMDB API, але не схвалений і не сертифікований TMDB.', ru: 'Сайт использует TMDB API, но не одобрен и не сертифицирован TMDB.', fr: "Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.", es: 'Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.', de: 'Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.' },
+    'footer.tagline': { en: 'Movies and series for your mood: describe it in your own words and we’ll find what to watch and where.', uk: 'Фільми й серіали під ваш настрій: опишіть його словами, а ми підберемо, що подивитися і де.', ru: 'Фильмы и сериалы под ваше настроение: опишите его словами, а мы подберём, что посмотреть и где.', fr: 'Des films et des séries selon votre humeur : décrivez-la avec vos mots, on trouve quoi regarder et où.', es: 'Películas y series según tu ánimo: descríbelo con tus palabras y te decimos qué ver y dónde.', de: 'Filme und Serien für deine Stimmung: beschreib sie mit eigenen Worten, wir finden, was du wo schauen kannst.' },
+    'footer.sister': { en: 'Our other site', uk: 'Наш другий сайт', ru: 'Наш второй сайт', fr: 'Notre autre site', es: 'Nuestro otro sitio', de: 'Unsere andere Seite' },
+    'footer.premiero_text': { en: 'What’s coming out this week: a release calendar for movies, series and games.', uk: 'Що виходить цього тижня: календар прем’єр кіно, серіалів та ігор.', ru: 'Что выходит на этой неделе: календарь премьер кино, сериалов и игр.', fr: 'Ce qui sort cette semaine : le calendrier des sorties films, séries et jeux.', es: 'Qué se estrena esta semana: calendario de estrenos de cine, series y videojuegos.', de: 'Was diese Woche startet: Kalender für Film-, Serien- und Spielestarts.' },
+    'footer.premiero_cta': { en: 'Open the calendar →', uk: 'Відкрити календар →', ru: 'Открыть календарь →', fr: 'Voir le calendrier →', es: 'Abrir el calendario →', de: 'Kalender öffnen →' },
     'footer.about': { en: 'About', uk: 'Про сайт', ru: 'О сайте', fr: 'À propos', es: 'Acerca de', de: 'Über uns' },
     'footer.contact': { en: 'Contact', uk: 'Контакти', ru: 'Контакты', fr: 'Contact', es: 'Contacto', de: 'Kontakt' },
     'footer.privacy': { en: 'Privacy', uk: 'Конфіденційність', ru: 'Конфиденциальность', fr: 'Confidentialité', es: 'Privacidad', de: 'Datenschutz' },
@@ -232,7 +234,6 @@
     ['.tab[data-type="documentary"]', 'type.documentary', 'text'],
     ['.anime-toggle .toggle-label', 'home.include_anime'],
     ['.example-text', 'home.examples'],
-    ['.home-footer .footer-moods', 'home.browse_moods'],
     ['.home-footer .footer-tmdb', 'footer.tmdb'],
     ['#btnPlayTrailer', 'movie.play_trailer', 'text', 'play'],
     ['.info-row[data-row="director"] .info-label', 'movie.director'],
@@ -351,14 +352,19 @@
     const premiero = { en: 'https://thepremiero.com/en/us', uk: 'https://thepremiero.com/uk/ua', ru: 'https://thepremiero.com/ru/kz', fr: 'https://thepremiero.com/fr/fr', es: 'https://thepremiero.com/es/es', de: 'https://thepremiero.com/de/de' };
     document.querySelectorAll('a[data-premiero]').forEach(a => { a.href = premiero[lang]; });
 
-    // Pages whose footer is a single plain line
-    document.querySelectorAll('.home-footer p').forEach(p => {
-      if (!p.children.length) p.textContent = t('footer.tmdb');
+    // Footer: the current language marked, this year after the ©
+    document.querySelectorAll('.ft-langs a[data-lang]').forEach(a => {
+      const on = a.dataset.lang === lang;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    document.querySelectorAll('.ft-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
 
     // Links to the home page and the collections stay in the visitor's language
     if (lang !== 'en') {
-      document.querySelectorAll('a[href="/"], a[href^="/moods"], a[href^="/?"], a[href="/about"], a[href="/contact"], a[href="/privacy"]').forEach(link => {
+      // (not the footer's language links: each of them leads to its own language)
+      document.querySelectorAll('a[href="/"]:not([data-lang]), a[href^="/moods"], a[href^="/?"], a[href="/about"], a[href="/contact"], a[href="/privacy"]').forEach(link => {
         link.setAttribute('href', langPath(link.getAttribute('href')));
       });
     }
